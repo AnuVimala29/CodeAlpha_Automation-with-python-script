@@ -1,0 +1,65 @@
+1: Move all .jpg files from one folder to another
+import os
+import shutil
+
+
+source_folder = "/content/source_folder"
+destination_folder = "/content/destination_folder"
+
+
+os.makedirs(source_folder, exist_ok=True)
+os.makedirs(destination_folder, exist_ok=True)
+
+
+for file_name in os.listdir(source_folder):
+    if file_name.endswith(".jpg"):
+        source_path = os.path.join(source_folder, file_name)
+        destination_path = os.path.join(destination_folder, file_name)
+        shutil.move(source_path, destination_path)
+        print(f"Moved: {file_name}")
+
+print(" All JPG files moved successfully!")
+
+2: Extract all email addresses from a .txt file and save to another file
+import re
+
+
+input_file = "/content/sample.txt"
+output_file = "/content/emails.txt"
+
+
+with open(input_file, "r") as file:
+    text = file.read()
+
+
+emails = re.findall(r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}", text)
+
+
+with open(output_file, "w") as file:
+    for email in emails:
+        file.write(email + "\n")
+
+print(" Extracted emails saved to:", output_file)
+
+3: Scrape the title of a fixed webpage and save it
+import requests
+import re
+
+
+url = "https://www.python.org"
+
+
+response = requests.get(url)
+html_content = response.text
+
+title_match = re.search(r"<title>(.*?)</title>", html_content, re.IGNORECASE)
+
+if title_match:
+    title = title_match.group(1)
+   
+    with open("/content/webpage_title.txt", "w") as file:
+        file.write(title)
+    print("Webpage title saved:", title)
+else:
+    print(" Could not find title.")
+
